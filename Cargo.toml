@@ -1,0 +1,33 @@
+[package]
+name = "notepads"
+version = "1.5.6"
+edition = "2024"
+description = "Notepads - a modern, lightweight text editor with a minimalist design (Rust port)"
+license = "MIT"
+build = "build.rs"
+
+[dependencies]
+chardetng = "1.0.0"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std"] }
+dirs = "7.0.0"
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "x11"] }
+egui_commonmark = "0.27.0"
+encoding_rs = "0.8.44"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+regex = "1.13.2"
+# Windows uses the native Win32 dialogs; no extra backends are needed there.
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+similar = "3.3.0"
+
+[build-dependencies]
+winresource = "0.1"
+
+# Small, fast-starting, self-contained executable.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
